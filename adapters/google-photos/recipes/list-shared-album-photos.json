@@ -1,0 +1,19 @@
+{
+  "id": "list-shared-album-photos",
+  "title": "List the visible photos in a shared Google Photos album",
+  "kind": "list",
+  "effect": "read",
+  "steps": [
+    {
+      "op": "readList",
+      "target": "album-photo-links",
+      "attributes": [
+        "href",
+        "aria-label"
+      ],
+      "minRows": 1,
+      "waitMs": 4000,
+      "as": "photos"
+    }
+  ]
+}

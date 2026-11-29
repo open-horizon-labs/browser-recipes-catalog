@@ -14,6 +14,7 @@ Share the recipe you tested and the selectors it uses. The next person can run t
 | Create a calendar event | Prepare a timed or all-day Google Calendar event, review it, and verify the saved event. [Timed event](workflows/create-timed-calendar-event.json) · [All-day event](workflows/create-all-day-calendar-event.json) |
 | Work on a Concur expense report | Read the expense rows and report total, attach a receipt, or preview submission for a US2 report. Each task has its own recipe. [Concur recipes](adapters/concur/) |
 | Find Hacker News stories on a topic | Read the first page of Front and New, then filter the titles and links with your own prompt. [Hacker News workflow](workflows/filter-hacker-news.json) |
+| List photos in a shared album | Read the photo links and timestamp labels loaded in a shared Google Photos album. [Google Photos recipes](adapters/google-photos/) |
 | Check a mailbox | Read the first visible Gmail subject without opening the conversation, or get a summary of the first listed Outlook message. [Gmail recipe](adapters/gmail/recipes/first-visible-subject.json) · [Outlook recipe](adapters/outlook/recipes/first-message-summary.json) |
 
 ## Install from the community catalog

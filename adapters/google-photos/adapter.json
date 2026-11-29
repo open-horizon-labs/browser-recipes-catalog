@@ -1,0 +1,17 @@
+{
+  "id": "google-photos",
+  "title": "Google Photos",
+  "origin": "https://photos.google.com",
+  "auth": {
+    "entryPath": "/",
+    "origins": [
+      "https://accounts.google.com"
+    ]
+  },
+  "targets": {
+    "album-photo-links": "a[href*=\"/share/\"][href*=\"/photo/\"][aria-label]"
+  },
+  "paths": [
+    "/share/"
+  ]
+}

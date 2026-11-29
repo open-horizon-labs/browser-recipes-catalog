@@ -2848,6 +2848,44 @@
       ]
     },
     {
+      "id": "google-photos",
+      "title": "Google Photos",
+      "origin": "https://photos.google.com",
+      "auth": {
+        "entryPath": "/",
+        "origins": [
+          "https://accounts.google.com"
+        ]
+      },
+      "targets": {
+        "album-photo-links": "a[href*=\"/share/\"][href*=\"/photo/\"][aria-label]"
+      },
+      "paths": [
+        "/share/"
+      ],
+      "recipes": [
+        {
+          "id": "list-shared-album-photos",
+          "title": "List the visible photos in a shared Google Photos album",
+          "kind": "list",
+          "effect": "read",
+          "steps": [
+            {
+              "op": "readList",
+              "target": "album-photo-links",
+              "attributes": [
+                "href",
+                "aria-label"
+              ],
+              "minRows": 1,
+              "waitMs": 4000,
+              "as": "photos"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "hacker-news",
       "title": "Hacker News",
       "origin": "https://news.ycombinator.com",
