@@ -15,6 +15,7 @@ Share the recipe you tested and the selectors it uses. The next person can run t
 | Work on a Concur expense report | Read the expense rows and report total, attach a receipt, or preview submission for a US2 report. Each task has its own recipe. [Concur recipes](adapters/concur/) |
 | Find Hacker News stories on a topic | Read the first page of Front and New, then filter the titles and links with your own prompt. [Hacker News workflow](workflows/filter-hacker-news.json) |
 | Read photos in a shared album | List the photo links and timestamp labels loaded in a shared Google Photos album, then fetch one listed photo as an image without opening it. [Google Photos recipes](adapters/google-photos/) |
+| Read an Azazie product page | Read the product heading, selected color, Classic or Pleated option, and size. Return the try-on link, which carries Azazie's style, color and size keys, and the reviews link, which carries the product ID. Read-only. [Azazie recipe](adapters/azazie/) |
 | Check a mailbox | Read the first visible Gmail subject without opening the conversation, or get a summary of the first listed Outlook message. [Gmail recipe](adapters/gmail/recipes/first-visible-subject.json) · [Outlook recipe](adapters/outlook/recipes/first-message-summary.json) |
 
 ## Install from the community catalog
