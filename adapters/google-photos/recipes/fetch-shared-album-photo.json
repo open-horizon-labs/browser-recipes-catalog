@@ -1,0 +1,24 @@
+{
+  "id": "fetch-shared-album-photo",
+  "title": "Fetch one photo from a shared Google Photos album",
+  "kind": "get",
+  "effect": "read",
+  "inputs": {
+    "photo-url": {
+      "type": "string",
+      "required": true
+    }
+  },
+  "steps": [
+    {
+      "op": "readImage",
+      "target": "album-photo-links",
+      "match": {
+        "input": "photo-url",
+        "attribute": "href"
+      },
+      "size": 2048,
+      "as": "image"
+    }
+  ]
+}

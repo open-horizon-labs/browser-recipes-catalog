@@ -1,0 +1,24 @@
+{
+  "id": "google-photos",
+  "title": "Google Photos",
+  "origin": "https://photos.google.com",
+  "auth": {
+    "entryPath": "/",
+    "origins": [
+      "https://accounts.google.com"
+    ]
+  },
+  "targets": {
+    "album-photo-links": "a[href*=\"/share/\"][href*=\"/photo/\"][aria-label]"
+  },
+  "paths": [
+    "/share/"
+  ],
+  "media": {
+    "origins": [
+      "https://photos.fife.usercontent.google.com",
+      "https://lh3.googleusercontent.com"
+    ],
+    "sizing": "google-fife"
+  }
+}
