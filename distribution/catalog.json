@@ -2863,7 +2863,38 @@
       "paths": [
         "/share/"
       ],
+      "media": {
+        "origins": [
+          "https://photos.fife.usercontent.google.com",
+          "https://lh3.googleusercontent.com"
+        ],
+        "sizing": "google-fife"
+      },
       "recipes": [
+        {
+          "id": "fetch-shared-album-photo",
+          "title": "Fetch one photo from a shared Google Photos album",
+          "kind": "get",
+          "effect": "read",
+          "inputs": {
+            "photo-url": {
+              "type": "string",
+              "required": true
+            }
+          },
+          "steps": [
+            {
+              "op": "readImage",
+              "target": "album-photo-links",
+              "match": {
+                "input": "photo-url",
+                "attribute": "href"
+              },
+              "size": 2048,
+              "as": "image"
+            }
+          ]
+        },
         {
           "id": "list-shared-album-photos",
           "title": "List the visible photos in a shared Google Photos album",

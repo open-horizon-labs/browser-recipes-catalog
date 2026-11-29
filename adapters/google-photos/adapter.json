@@ -13,5 +13,12 @@
   },
   "paths": [
     "/share/"
-  ]
+  ],
+  "media": {
+    "origins": [
+      "https://photos.fife.usercontent.google.com",
+      "https://lh3.googleusercontent.com"
+    ],
+    "sizing": "google-fife"
+  }
 }
