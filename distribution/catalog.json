@@ -3024,13 +3024,14 @@
                 "attribute": "href"
               },
               "size": 2048,
-              "as": "image"
+              "as": "image",
+              "scroll": true
             }
           ]
         },
         {
           "id": "list-shared-album-photos",
-          "title": "List the visible photos in a shared Google Photos album",
+          "title": "List the photos in a shared Google Photos album",
           "kind": "list",
           "effect": "read",
           "steps": [
@@ -3043,7 +3044,9 @@
               ],
               "minRows": 1,
               "waitMs": 4000,
-              "as": "photos"
+              "as": "photos",
+              "scroll": true,
+              "key": "href"
             }
           ]
         }

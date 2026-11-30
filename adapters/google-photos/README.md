@@ -2,7 +2,7 @@
 
 Open a shared album in grid view and run [List shared album photos](recipes/list-shared-album-photos.json). Each row in `outputs.photos` contains an absolute link and its accessible label in `attributes.href` and `attributes["aria-label"]`. Treat the links like the album share link.
 
-Google Photos can load more thumbnails as you scroll. Deduplicate successive results by link. An empty grid produces a list-incomplete error after four seconds. A list of more than 500 visible photos fails with an output-too-large error instead of being truncated.
+Google Photos renders only the thumbnails near the viewport, so the list scrolls the album from the top and collects every photo once, by link (Browser Recipes 0.3.0 or later). It puts the scroll position back afterwards. An empty grid produces a list-incomplete error after four seconds. An album of more than 500 photos fails with an output-too-large error instead of being truncated.
 
 ## Fetch one photo
 
@@ -10,7 +10,7 @@ To read one photo, run [Fetch shared album photo](recipes/fetch-shared-album-pho
 
 `outputs.image` is `{kind:"file",name,mimeType,base64,width,height}`. The recipe returns image bytes, not a URL, because Google Photos image URLs fail without the browser's cookies. Labels and timestamps are never used to choose a photo.
 
-The tile must be loaded in the grid. If the album has scrolled or reloaded since the list ran, the run fails with `TARGET_UNAVAILABLE`. List again, then fetch. A link to another album fails with `PATH_NOT_ALLOWED`. A missing or unreadable thumbnail, or a sign-in page in place of the image, fails with `IMAGE_UNAVAILABLE`. The recipe needs **Read documents and attachments** for photos.google.com in Settings, and a Browser Recipes extension with the `readImage` operation.
+If the photo's tile isn't loaded, the fetch scrolls the album until it is (Browser Recipes 0.3.0 or later). If the photo isn't in the album, the run fails with `TARGET_UNAVAILABLE`. A link to another album fails with `PATH_NOT_ALLOWED`. A missing or unreadable thumbnail, or a sign-in page in place of the image, fails with `IMAGE_UNAVAILABLE`. The recipe needs **Read documents and attachments** for photos.google.com in Settings, and a Browser Recipes extension with the `readImage` operation.
 
 ## Sign-in
 
