@@ -16,9 +16,9 @@
     "import-file": "input[type=\"file\"][name=\"filename\"]",
     "calendar-controls": "input[type=\"checkbox\"][aria-label]",
     "import-receipt": "[role=\"alertdialog\"], [role=\"dialog\"], [role=\"alert\"], [role=\"status\"], [aria-live=\"polite\"]",
-    "import-picker": "[role=\"listbox\"]",
-    "calendar-option": "[role=\"option\"]",
-    "chosen-calendar": "[role=\"listbox\"] [role=\"option\"][aria-selected=\"true\"]",
+    "import-picker": "[role=\"combobox\"][aria-haspopup=\"listbox\"][jsname=\"oYxtQd\"]",
+    "calendar-option": "[role=\"listbox\"][aria-label=\"Add to calendar\"] [role=\"option\"]",
+    "chosen-calendar": "[role=\"combobox\"][aria-haspopup=\"listbox\"] [jsname=\"Fb0Bif\"]",
     "event-save": "#xSaveBu",
     "event-title": "#xTiIn",
     "event-start-date": "#xStDaIn",
@@ -27,7 +27,8 @@
     "event-end-time": "#xEnTiIn",
     "event-location": "#xLocIn input, input[aria-label=\"Add location\"]",
     "event-all-day": "#xAlDaCbx input[type=checkbox]:checked",
-    "event-timed": "#xAlDaCbx input[type=checkbox]:not(:checked)"
+    "event-timed": "#xAlDaCbx input[type=checkbox]:not(:checked)",
+    "current-calendar-option": "[role=\"listbox\"][aria-label=\"Add to calendar\"] [role=\"option\"][aria-selected=\"true\"]"
   },
   "paths": [
     "/calendar/"

@@ -6,6 +6,7 @@ Open Week view in the Google account you want to use. In a calendar sync, show o
 | --- | --- |
 | [`read-calendar-week`](recipes/read-calendar-week.json) | Reads the visible week label, event chips, signed-in account label, and calendar checkboxes. Each event row contains displayed text and Google’s opaque `data-eventid`. |
 | [`stage-calendar-import`](recipes/stage-calendar-import.json) | Selects the `calendar-file` attachment on the open Import & export settings page. Confirm the account and the calendar in **Add to calendar**, then click **Import** when ready. |
+| [`list-import-calendars`](recipes/list-import-calendars.json) | Opens the English-language **Add to calendar** picker for the verified account, reads the available calendar names and closes the picker with the original selection. |
 | [`choose-import-calendar`](recipes/choose-import-calendar.json) | Opens import settings under the current Google account, selects the named calendar and returns the verified calendar name. |
 | [`apply-calendar-import`](recipes/apply-calendar-import.json) | Checks the reviewed `destination-account` and `calendar-name`, attaches the approved `calendar-file`, clicks **Import**, and reads a visible receipt when available. Confirm **Add to calendar** before approval and verify the week if no receipt appears. |
 
