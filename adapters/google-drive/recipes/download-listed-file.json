@@ -1,0 +1,23 @@
+{
+  "id": "download-listed-file",
+  "title": "Download one file shown in the open Google Drive folder, unconverted",
+  "kind": "get",
+  "effect": "read",
+  "inputs": {
+    "file-id": {
+      "type": "string",
+      "required": true
+    }
+  },
+  "steps": [
+    {
+      "op": "readFile",
+      "target": "listed-files",
+      "match": {
+        "input": "file-id",
+        "attribute": "data-id"
+      },
+      "as": "file"
+    }
+  ]
+}
