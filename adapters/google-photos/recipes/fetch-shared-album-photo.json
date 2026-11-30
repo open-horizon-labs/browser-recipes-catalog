@@ -18,7 +18,8 @@
         "attribute": "href"
       },
       "size": 2048,
-      "as": "image"
+      "as": "image",
+      "scroll": true
     }
   ]
 }
