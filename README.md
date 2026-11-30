@@ -16,6 +16,7 @@ Share the recipe you tested and the selectors it uses. The next person can run t
 | Find Hacker News stories on a topic | Read the first page of Front and New, then filter the titles and links with your own prompt. [Hacker News workflow](workflows/filter-hacker-news.json) |
 | Read photos in a shared album | List the photo links and timestamp labels loaded in a shared Google Photos album, then fetch one listed photo as an image without opening it. [Google Photos recipes](adapters/google-photos/) |
 | Copy an Office file out of Google Drive | Download the original Excel, Word or PowerPoint file open in Google Sheets, Docs or Slides, unconverted, to edit elsewhere and upload as a new version. Needs a Browser Recipes version with `readFile`. [Google Docs recipe](adapters/google-docs/) |
+| Download a file from a Google Drive folder | List the files shown in the open Drive folder and download one, unconverted, by its Drive ID. Needs a Browser Recipes version whose `readFile` supports listed files. [Google Drive recipe](adapters/google-drive/) |
 | Check a mailbox | Read the first visible Gmail subject without opening the conversation, or get a summary of the first listed Outlook message. [Gmail recipe](adapters/gmail/recipes/first-visible-subject.json) · [Outlook recipe](adapters/outlook/recipes/first-message-summary.json) |
 
 ## Install from the community catalog

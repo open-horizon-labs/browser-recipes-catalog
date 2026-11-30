@@ -1,0 +1,40 @@
+{
+  "id": "google-drive",
+  "title": "Google Drive",
+  "origin": "https://drive.google.com",
+  "auth": {
+    "entryPath": "/drive/my-drive",
+    "origins": [
+      "https://accounts.google.com"
+    ]
+  },
+  "paths": [
+    "/drive/"
+  ],
+  "targets": {
+    "listed-files": "[role=\"row\"][data-id]"
+  },
+  "files": {
+    "origin": "https://drive.usercontent.google.com",
+    "path": "/download",
+    "item": "id",
+    "pages": [
+      "/drive/folders/{folder}",
+      "/drive/u/{user}/folders/{folder}",
+      "/drive/my-drive",
+      "/drive/u/{user}/my-drive",
+      "/drive/home",
+      "/drive/u/{user}/home",
+      "/drive/recent",
+      "/drive/u/{user}/recent"
+    ],
+    "query": {
+      "id": "{id}",
+      "export": "download",
+      "authuser": "{user}"
+    },
+    "defaults": {
+      "user": "0"
+    }
+  }
+}

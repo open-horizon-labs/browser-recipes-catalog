@@ -1,0 +1,18 @@
+{
+  "id": "list-folder-files",
+  "title": "List the files shown in the open Google Drive folder",
+  "kind": "list",
+  "effect": "read",
+  "steps": [
+    {
+      "op": "readList",
+      "target": "listed-files",
+      "attributes": [
+        "data-id"
+      ],
+      "minRows": 1,
+      "waitMs": 4000,
+      "as": "files"
+    }
+  ]
+}
