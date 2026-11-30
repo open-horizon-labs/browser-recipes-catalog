@@ -1,0 +1,12 @@
+{
+  "id": "download-original-file",
+  "title": "Download the original Office file open in Google Docs, Sheets or Slides",
+  "kind": "get",
+  "effect": "read",
+  "steps": [
+    {
+      "op": "readFile",
+      "as": "file"
+    }
+  ]
+}
