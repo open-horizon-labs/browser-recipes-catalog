@@ -3713,7 +3713,7 @@
           "fields": {
             "calendar-name": {
               "label": "Destination calendar",
-              "type": "select",
+              "type": "text",
               "optionsFrom": "list-destinations.calendars"
             }
           }
