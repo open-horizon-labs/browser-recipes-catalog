@@ -1,0 +1,40 @@
+{
+  "id": "list-import-calendars",
+  "title": "List writable Google calendars",
+  "kind": "list",
+  "effect": "write",
+  "inputs": {
+    "destination-account": {
+      "type": "string",
+      "required": true
+    }
+  },
+  "steps": [
+    {
+      "op": "navigate",
+      "under": "/calendar/u/",
+      "path": "/r/settings/export"
+    },
+    {
+      "op": "assert",
+      "target": "calendar-account",
+      "attribute": "aria-label",
+      "input": "destination-account"
+    },
+    {
+      "op": "click",
+      "target": "import-picker"
+    },
+    {
+      "op": "readList",
+      "target": "calendar-option",
+      "as": "calendars",
+      "minRows": 1,
+      "waitMs": 3000
+    },
+    {
+      "op": "click",
+      "target": "current-calendar-option"
+    }
+  ]
+}

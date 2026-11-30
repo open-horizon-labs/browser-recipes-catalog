@@ -121,9 +121,21 @@
       }
     },
     {
+      "id": "list-destinations",
+      "label": "Read available destination calendars",
+      "op": "recipe",
+      "recipeId": "list-import-calendars",
+      "tab": "destination",
+      "effect": "write",
+      "description": "Open the Google Calendar import picker and read the available calendar names.",
+      "inputs": {
+        "destination-account": "check-destination.value"
+      }
+    },
+    {
       "id": "choose-destination",
       "label": "Choose destination calendar",
-      "description": "Enter the exact Google calendar name. This opens import settings in the selected background tab and checks the selected calendar.",
+      "description": "Choose a writable calendar from the verified Google account.",
       "op": "recipe",
       "tab": "destination",
       "recipeId": "choose-import-calendar",
@@ -133,8 +145,9 @@
       },
       "fields": {
         "calendar-name": {
-          "label": "Destination calendar name",
-          "type": "text"
+          "label": "Destination calendar",
+          "type": "select",
+          "optionsFrom": "list-destinations.calendars"
         }
       }
     },

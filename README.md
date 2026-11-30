@@ -27,7 +27,7 @@ In Browser Recipes settings, choose **Browse community catalog**, select **Recip
 
 Open both calendars in the same browser profile in Week view. Enter the first and last day to compare when the workflow starts. In **Workflows**, choose [Copy Outlook events to Google Calendar](workflows/outlook-to-google-calendar.json). Review the two snapshots, choose what to send to the agent, and select the missing blocks you want to copy. Blocks are titled **Busy** by default, with an option to include titles.
 
-Enter the exact destination calendar name. The workflow opens import settings in the selected Google tab and checks the account and calendar. Approve the separate import step to attach the file and click **Import**. A missing or unclear receipt calls for checking the destination week before trying again. [Outlook recipes](adapters/outlook/) · [Google Calendar recipes](adapters/google-calendar/)
+Choose the destination from the writable calendars in the verified Google account. Scripts can supply the same choice through the `calendarName` input. Approve the separate import step to attach the file and click **Import**. A missing or unclear receipt calls for checking the destination week before trying again. [Outlook recipes](adapters/outlook/) · [Google Calendar recipes](adapters/google-calendar/)
 
 [Filter Hacker News stories with ChatGPT](workflows/filter-hacker-news.json) reads the front page and New. Use **Additional instructions** to describe what you want to read, such as “Keep stories about browser automation and open-source developer tools.”
 
