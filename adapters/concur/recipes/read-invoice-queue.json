@@ -1,0 +1,23 @@
+{
+  "id": "read-invoice-queue",
+  "title": "Read the selected Invoice Manager queue",
+  "steps": [
+    {
+      "op": "assert",
+      "target": "invoice-manager-heading",
+      "match": {
+        "text": "My Invoices"
+      }
+    },
+    {
+      "op": "read",
+      "target": "invoice-view",
+      "as": "view"
+    },
+    {
+      "op": "read",
+      "target": "invoice-results",
+      "as": "invoices"
+    }
+  ]
+}

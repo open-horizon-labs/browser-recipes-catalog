@@ -74,7 +74,11 @@
         "itemization-close": "[role=\"dialog\"]:has([aria-label=\"Itemization Summary\"]) button",
         "report-alerts": "[role=\"table\"][aria-label=\"A List of Expense Entries\"] button:is([aria-label^=\"Show Error\"],[aria-label^=\"Show Warning\"])",
         "report-header-dismiss": "[role=\"dialog\"] .report-header-button-container button.sapcnqr-button--link",
-        "active-report-cards": "section.active-reports .report-tiles-container > li.report-tile:has(a.sapcnqr-grid-list-item__link)"
+        "active-report-cards": "section.active-reports .report-tiles-container > li.report-tile:has(a.sapcnqr-grid-list-item__link)",
+        "invoice-manager-heading": "#cnqr-app-content h1",
+        "invoice-view": "#invoiceSubViewDropdown",
+        "invoice-view-option": "li.sapcnqr-menu-item [role=\"menuitem\"]",
+        "invoice-results": "#cnqr-app-content .invoiceGrid"
       },
       "backgroundOnly": true,
       "recipes": [
@@ -1496,6 +1500,29 @@
           ]
         },
         {
+          "id": "read-invoice-queue",
+          "title": "Read the selected Invoice Manager queue",
+          "steps": [
+            {
+              "op": "assert",
+              "target": "invoice-manager-heading",
+              "match": {
+                "text": "My Invoices"
+              }
+            },
+            {
+              "op": "read",
+              "target": "invoice-view",
+              "as": "view"
+            },
+            {
+              "op": "read",
+              "target": "invoice-results",
+              "as": "invoices"
+            }
+          ]
+        },
+        {
           "id": "read-lodging-itemization-summary",
           "title": "Read saved hotel itemizations without opening an editor",
           "kind": "get",
@@ -1968,6 +1995,41 @@
               "match": {
                 "input": "row-text",
                 "within": "[role=\"row\"]"
+              }
+            }
+          ]
+        },
+        {
+          "id": "show-all-my-invoices",
+          "title": "Open Invoice Manager and select All My Invoices",
+          "steps": [
+            {
+              "op": "navigate",
+              "path": "/nui/invoice/list/myinvoices"
+            },
+            {
+              "op": "assert",
+              "target": "invoice-manager-heading",
+              "match": {
+                "text": "My Invoices"
+              }
+            },
+            {
+              "op": "click",
+              "target": "invoice-view"
+            },
+            {
+              "op": "click",
+              "target": "invoice-view-option",
+              "match": {
+                "text": "All My Invoices"
+              }
+            },
+            {
+              "op": "assert",
+              "target": "invoice-view",
+              "match": {
+                "text": "All My Invoices"
               }
             }
           ]
