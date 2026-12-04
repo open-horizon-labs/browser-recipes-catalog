@@ -39,6 +39,14 @@
         "checked"
       ],
       "as": "calendars"
+    },
+    {
+      "op": "readList",
+      "selector": "[data-id]:has(input[type=\"checkbox\"][aria-label])",
+      "attributes": [
+        "data-id"
+      ],
+      "as": "calendar-identities"
     }
   ],
   "calendarRange": true,
