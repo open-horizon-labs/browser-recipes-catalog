@@ -3525,6 +3525,46 @@
   ],
   "workflows": [
     {
+      "id": "chrome-extension-publish",
+      "title": "Publish a Chrome extension",
+      "tabs": {},
+      "steps": [
+        {
+          "id": "inspect",
+          "op": "handoff",
+          "tags": [
+            "release-package"
+          ],
+          "label": "Inspect the release ZIP and record its SHA-256"
+        },
+        {
+          "id": "approve",
+          "op": "handoff",
+          "tags": [
+            "release-approval"
+          ],
+          "label": "Review the item, version and ZIP digest and continue to submit for automatic publication after review",
+          "inputs": {
+            "release": "inspect"
+          }
+        },
+        {
+          "id": "submit",
+          "op": "handoff",
+          "tags": [
+            "store-submission"
+          ],
+          "label": "Upload the approved package and submit it through the Chrome Web Store API",
+          "inputs": {
+            "release": "inspect"
+          }
+        }
+      ],
+      "outputs": {
+        "receipt": "submit"
+      }
+    },
+    {
       "id": "create-all-day-calendar-event",
       "onboardingOrder": 4,
       "title": "Review and create one all-day Google Calendar event",
@@ -3922,46 +3962,6 @@
           }
         }
       ]
-    },
-    {
-      "id": "publish-browser-recipes",
-      "title": "Publish Browser Recipes to the Chrome Web Store",
-      "tabs": {},
-      "steps": [
-        {
-          "id": "inspect",
-          "op": "handoff",
-          "tags": [
-            "release-package"
-          ],
-          "label": "Inspect the release ZIP and record its SHA-256"
-        },
-        {
-          "id": "approve",
-          "op": "handoff",
-          "tags": [
-            "release-approval"
-          ],
-          "label": "Review the item, version and ZIP digest and continue to submit for automatic publication after review",
-          "inputs": {
-            "release": "inspect"
-          }
-        },
-        {
-          "id": "submit",
-          "op": "handoff",
-          "tags": [
-            "store-submission"
-          ],
-          "label": "Upload the approved package and submit it through the Chrome Web Store API",
-          "inputs": {
-            "release": "inspect"
-          }
-        }
-      ],
-      "outputs": {
-        "receipt": "submit"
-      }
     },
     {
       "id": "review-draft-submission",
