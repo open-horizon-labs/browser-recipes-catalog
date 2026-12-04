@@ -1,0 +1,18 @@
+{
+  "workflow": "publish-browser-recipes",
+  "profile": "publisher",
+  "handoffs": {
+    "inspect": [
+      "python3",
+      "../scripts/publish-browser-recipes.py",
+      "inspect",
+      "/path/to/browser-recipes/release/browser-recipes-VERSION-chrome-web-store.zip"
+    ],
+    "submit": [
+      "python3",
+      "../scripts/publish-browser-recipes.py",
+      "submit",
+      "/path/to/browser-recipes/release/browser-recipes-VERSION-chrome-web-store.zip"
+    ]
+  }
+}
