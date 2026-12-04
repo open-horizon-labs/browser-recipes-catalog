@@ -1,0 +1,41 @@
+{
+  "workflow": "work-calendar-preview",
+  "profile": "work",
+  "accounts": {
+    "artium": "artium",
+    "outlook": "alixpartners"
+  },
+  "remoteRoles": {
+    "personal": {
+      "profile": "personal",
+      "account": "personal"
+    }
+  },
+  "timezone": "America/New_York",
+  "inputs": {
+    "firstDay": {
+      "daysFromToday": 0
+    },
+    "lastDay": {
+      "daysFromToday": 13
+    }
+  },
+  "handoffs": {
+    "compare": [
+      "node",
+      "../scripts/work-calendar-preview.mjs",
+      "calendar-ids.json"
+    ],
+    "normalize-personal": [
+      "node",
+      "../scripts/read-calendar-events.mjs"
+    ],
+    "normalize-artium": [
+      "node",
+      "../scripts/read-calendar-events.mjs"
+    ]
+  },
+  "retryReadErrorCodes": [
+    "CALENDAR_RANGE"
+  ]
+}

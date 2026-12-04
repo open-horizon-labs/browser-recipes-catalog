@@ -97,3 +97,9 @@ For a fix, identify the catalog revision and failed step. Rerun each recipe that
 Use a current Browser Recipes checkout for the full catalog. The Concur adapter
 uses the runtime capabilities listed in its [README](adapters/concur/).
 [Apache-2.0 license](LICENSE)
+
+## Preview recurring work-calendar mirrors
+
+Install the Google Calendar and Outlook week readers, then install `workflows/work-calendar-preview.json` in the work profile. The personal Google role reads the personal primary and shared 10kr calendar in a second profile. The comparison uses exact calendar IDs, RSVP, availability, prefixes, and destination matches. An unverified field puts the occurrence in the review report. The report contains proposed creates and reasons for review. The workflow has no write steps.
+
+Copy `presets/work-calendar-preview.json` to a private directory, bind the profile and account labels, and set the handoff paths to the installed catalog scripts. Supply a private `calendar-ids.json` with four distinct primary calendar IDs under `personal`, `tenkr`, `artium`, and `outlook`. Set the same display timezone in all calendars. Run `browser-recipes workflow run work-calendar-preview --preset /path/to/preset.json`. The Google normalization steps preserve each row and add its nullable `rsvpStatus` for downstream steps. The current Outlook week view can omit primary-calendar provenance and RSVP. Google chips can omit availability. These rows require review.
