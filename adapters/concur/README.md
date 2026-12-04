@@ -1,4 +1,4 @@
-# SAP Concur Expense
+# SAP Concur Expense and Invoice
 
 **Origin** `https://us2.concursolutions.com` · [Shared targets](adapter.json) · [Recipe files](recipes)
 
@@ -14,6 +14,10 @@ still opens Manage Expenses to read the first active report card.
 ## Check your active reports
 
 [List active reports](recipes/list-active-reports.json) opens Manage Expenses and returns every visible report card in `outputs.reports`. Each card includes the report name, amount, and any approval or reimbursement status Concur displays. An empty Active Reports view returns an empty list.
+
+## Check an assigned contractor invoice
+
+From a signed-in US2 tab, [show-all-my-invoices](recipes/show-all-my-invoices.json) opens Invoice Manager and selects **All My Invoices**. Use an inactive tab. After the list loads, [read-invoice-queue](recipes/read-invoice-queue.json) returns the selected view and visible grid text, including Concur’s empty state. It also works on the Unsubmitted Invoices view. Compare the visible invoice number, vendor and amount against the expected invoice. An empty owner queue gives no evidence about email delivery or OCR processing.
 
 ## Audit a report
 

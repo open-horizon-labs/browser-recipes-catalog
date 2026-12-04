@@ -72,7 +72,11 @@
     "itemization-close": "[role=\"dialog\"]:has([aria-label=\"Itemization Summary\"]) button",
     "report-alerts": "[role=\"table\"][aria-label=\"A List of Expense Entries\"] button:is([aria-label^=\"Show Error\"],[aria-label^=\"Show Warning\"])",
     "report-header-dismiss": "[role=\"dialog\"] .report-header-button-container button.sapcnqr-button--link",
-    "active-report-cards": "section.active-reports .report-tiles-container > li.report-tile:has(a.sapcnqr-grid-list-item__link)"
+    "active-report-cards": "section.active-reports .report-tiles-container > li.report-tile:has(a.sapcnqr-grid-list-item__link)",
+    "invoice-manager-heading": "#cnqr-app-content h1",
+    "invoice-view": "#invoiceSubViewDropdown",
+    "invoice-view-option": "li.sapcnqr-menu-item [role=\"menuitem\"]",
+    "invoice-results": "#cnqr-app-content .invoiceGrid"
   },
   "backgroundOnly": true
 }
