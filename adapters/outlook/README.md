@@ -9,3 +9,5 @@ Open Calendar in **Week** view for the dates you want and review the visible cal
 Before operating, the adapter reads the mailbox email in Outlook’s account panel and binds that identity locally. If the panel was closed, the adapter opens it in the selected tab and dismisses it with Escape. A missing, ambiguous or changed identity stops the run. Settings lets you forget a binding after you switch accounts.
 
 Supply both `first-day` and `last-day` to `read-calendar-week` for an inclusive range, for example `{"first-day":"2026-11-08","last-day":"2026-11-14"}`. Omit both to read the visible week. Start in English-language Week view. The recipe pages through the calendar in the same tab and leaves it on the final week. Filters and calendar visibility still apply.
+
+The [calendar import recipe](recipes/import-calendar-blocks.json) accepts an ICS attachment and the exact calendar option text. Selecting that option commits the import. Check the returned filename and destination, then read back the imported occurrences before retrying.

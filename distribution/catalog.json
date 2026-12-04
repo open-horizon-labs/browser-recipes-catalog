@@ -2664,6 +2664,14 @@
                 "checked"
               ],
               "as": "calendars"
+            },
+            {
+              "op": "readList",
+              "selector": "[data-id]:has(input[type=\"checkbox\"][aria-label])",
+              "attributes": [
+                "data-id"
+              ],
+              "as": "calendar-identities"
             }
           ],
           "calendarRange": true,
@@ -3250,6 +3258,65 @@
           ]
         },
         {
+          "id": "import-calendar-blocks",
+          "title": "Import calendar blocks into a selected Outlook calendar",
+          "kind": "create",
+          "effect": "write",
+          "inputs": {
+            "calendar-file": {
+              "type": "attachment",
+              "required": true
+            },
+            "calendar-option": {
+              "type": "string",
+              "required": true
+            }
+          },
+          "steps": [
+            {
+              "op": "click",
+              "selector": "button",
+              "match": {
+                "text": " Add calendar"
+              }
+            },
+            {
+              "op": "click",
+              "selector": "[role=dialog] button",
+              "match": {
+                "text": " Upload from file"
+              }
+            },
+            {
+              "op": "attach",
+              "selector": "[role=dialog] input[type=file]",
+              "input": "calendar-file"
+            },
+            {
+              "op": "click",
+              "selector": "[role=dialog] button",
+              "match": {
+                "text": "Add to calendar"
+              }
+            },
+            {
+              "op": "click",
+              "selector": "[role=option]",
+              "match": {
+                "input": "calendar-option"
+              }
+            },
+            {
+              "op": "readList",
+              "selector": "[role=dialog]",
+              "text": "Imported \"",
+              "minRows": 1,
+              "waitMs": 8000,
+              "as": "receipt"
+            }
+          ]
+        },
+        {
           "id": "read-calendar-week",
           "title": "Read the visible Outlook calendar week",
           "kind": "list",
@@ -3339,6 +3406,65 @@
               "op": "read",
               "target": "first-message",
               "as": "summary"
+            }
+          ]
+        },
+        {
+          "id": "import-calendar-blocks",
+          "title": "Import calendar blocks into a selected Outlook calendar",
+          "kind": "create",
+          "effect": "write",
+          "inputs": {
+            "calendar-file": {
+              "type": "attachment",
+              "required": true
+            },
+            "calendar-option": {
+              "type": "string",
+              "required": true
+            }
+          },
+          "steps": [
+            {
+              "op": "click",
+              "selector": "button",
+              "match": {
+                "text": " Add calendar"
+              }
+            },
+            {
+              "op": "click",
+              "selector": "[role=dialog] button",
+              "match": {
+                "text": " Upload from file"
+              }
+            },
+            {
+              "op": "attach",
+              "selector": "[role=dialog] input[type=file]",
+              "input": "calendar-file"
+            },
+            {
+              "op": "click",
+              "selector": "[role=dialog] button",
+              "match": {
+                "text": "Add to calendar"
+              }
+            },
+            {
+              "op": "click",
+              "selector": "[role=option]",
+              "match": {
+                "input": "calendar-option"
+              }
+            },
+            {
+              "op": "readList",
+              "selector": "[role=dialog]",
+              "text": "Imported \"",
+              "minRows": 1,
+              "waitMs": 8000,
+              "as": "receipt"
             }
           ]
         },
@@ -3834,6 +3960,111 @@
           }
         }
       ]
+    },
+    {
+      "id": "work-calendar-preview",
+      "title": "Preview calendar mirrors",
+      "description": "Review calendar mirrors across personal, shared and work calendars for the requested dates.",
+      "tabs": {
+        "personal": {
+          "label": "Personal calendar",
+          "adapterId": "google-calendar"
+        },
+        "artium": {
+          "label": "Artium calendar",
+          "adapterId": "google-calendar"
+        },
+        "outlook": {
+          "label": "Outlook calendar",
+          "adapterId": "outlook"
+        }
+      },
+      "inputs": {
+        "firstDay": "read-personal.first-day",
+        "lastDay": "read-personal.last-day"
+      },
+      "steps": [
+        {
+          "id": "read-personal",
+          "label": "Read personal week",
+          "op": "recipe",
+          "tab": "personal",
+          "recipeId": "read-calendar-week",
+          "effect": "read",
+          "fields": {
+            "first-day": {
+              "type": "date",
+              "label": "First day"
+            },
+            "last-day": {
+              "type": "date",
+              "label": "Last day"
+            }
+          }
+        },
+        {
+          "id": "read-artium",
+          "label": "Read artium week",
+          "op": "recipe",
+          "tab": "artium",
+          "recipeId": "read-calendar-week",
+          "effect": "read",
+          "inputs": {
+            "first-day": "read-personal.$fields.first-day",
+            "last-day": "read-personal.$fields.last-day"
+          }
+        },
+        {
+          "id": "read-outlook",
+          "label": "Read outlook week",
+          "op": "recipe",
+          "tab": "outlook",
+          "recipeId": "read-calendar-week",
+          "effect": "read",
+          "inputs": {
+            "first-day": "read-personal.$fields.first-day",
+            "last-day": "read-personal.$fields.last-day"
+          }
+        },
+        {
+          "id": "normalize-personal",
+          "op": "handoff",
+          "tags": [
+            "calendar-rsvp"
+          ],
+          "label": "Read RSVP status on personal events",
+          "inputs": {
+            "outputs": "read-personal"
+          }
+        },
+        {
+          "id": "normalize-artium",
+          "op": "handoff",
+          "tags": [
+            "calendar-rsvp"
+          ],
+          "label": "Read RSVP status on artium events",
+          "inputs": {
+            "outputs": "read-artium"
+          }
+        },
+        {
+          "id": "compare",
+          "op": "handoff",
+          "label": "Compare primary calendars and prepare preview",
+          "tags": [
+            "calendar-preview"
+          ],
+          "inputs": {
+            "personal": "normalize-personal.outputs",
+            "artium": "normalize-artium.outputs",
+            "outlook": "read-outlook"
+          }
+        }
+      ],
+      "outputs": {
+        "preview": "compare"
+      }
     }
   ]
 }

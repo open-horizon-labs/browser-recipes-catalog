@@ -1,0 +1,59 @@
+{
+  "id": "import-calendar-blocks",
+  "title": "Import calendar blocks into a selected Outlook calendar",
+  "kind": "create",
+  "effect": "write",
+  "inputs": {
+    "calendar-file": {
+      "type": "attachment",
+      "required": true
+    },
+    "calendar-option": {
+      "type": "string",
+      "required": true
+    }
+  },
+  "steps": [
+    {
+      "op": "click",
+      "selector": "button",
+      "match": {
+        "text": " Add calendar"
+      }
+    },
+    {
+      "op": "click",
+      "selector": "[role=dialog] button",
+      "match": {
+        "text": " Upload from file"
+      }
+    },
+    {
+      "op": "attach",
+      "selector": "[role=dialog] input[type=file]",
+      "input": "calendar-file"
+    },
+    {
+      "op": "click",
+      "selector": "[role=dialog] button",
+      "match": {
+        "text": "Add to calendar"
+      }
+    },
+    {
+      "op": "click",
+      "selector": "[role=option]",
+      "match": {
+        "input": "calendar-option"
+      }
+    },
+    {
+      "op": "readList",
+      "selector": "[role=dialog]",
+      "text": "Imported \"",
+      "minRows": 1,
+      "waitMs": 8000,
+      "as": "receipt"
+    }
+  ]
+}

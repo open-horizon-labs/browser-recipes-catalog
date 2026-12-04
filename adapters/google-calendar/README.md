@@ -4,7 +4,7 @@ Open Week view in the Google account you want to use. In a calendar sync, show o
 
 | Recipe | What it does |
 | --- | --- |
-| [`read-calendar-week`](recipes/read-calendar-week.json) | Reads the visible week label, event chips, signed-in account label, and calendar checkboxes. Each event row contains displayed text and Google’s opaque `data-eventid`. |
+| [`read-calendar-week`](recipes/read-calendar-week.json) | Reads the visible week label, event chips, signed-in account label, and calendar checkboxes. Each event row contains displayed text and Google’s opaque `data-eventid`. Current runtimes also return `calendarId` from the event chip and `calendarName` from the matching sidebar row. Either may be `null` when the page cannot establish it. Use `calendarId` to select a source calendar. |
 | [`stage-calendar-import`](recipes/stage-calendar-import.json) | Selects the `calendar-file` attachment on the open Import & export settings page. Confirm the account and the calendar in **Add to calendar**, then click **Import** when ready. |
 | [`list-import-calendars`](recipes/list-import-calendars.json) | Opens the English-language **Add to calendar** picker for the verified account, reads the available calendar names and closes the picker with the original selection. |
 | [`choose-import-calendar`](recipes/choose-import-calendar.json) | Opens import settings under the current Google account, selects the named calendar and returns the verified calendar name. |
@@ -40,3 +40,5 @@ Choose a dedicated destination calendar for copied availability. Imports are a s
 **Origin** `https://calendar.google.com` · [Shared targets](adapter.json) · [Google’s import instructions](https://support.google.com/calendar/answer/37118)
 
 Supply both `first-day` and `last-day` to `read-calendar-week` for an inclusive range, for example `{"first-day":"2026-11-08","last-day":"2026-11-14"}`. Omit both to read the visible week. Start in English-language Week view. The recipe pages through the calendar in the same tab and leaves it on the final week. Filters and calendar visibility still apply.
+
+For terminal reads, pipe the completed week reader's JSON into `node scripts/read-calendar-events.mjs` from the catalog checkout. This preserves the rows and adds `rsvpStatus` from the English Google Calendar event summary. Values are `accepted`, `declined`, `tentative`, `needsAction`, or `null` when the summary does not report a recognizable response.
