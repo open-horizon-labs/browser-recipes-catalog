@@ -1,0 +1,18 @@
+{
+  "workflow": "chrome-extension-publish",
+  "profile": "publisher",
+  "handoffs": {
+    "inspect": [
+      "python3",
+      "../scripts/chrome-extension-publish.py",
+      "inspect",
+      "release.json"
+    ],
+    "submit": [
+      "python3",
+      "../scripts/chrome-extension-publish.py",
+      "submit",
+      "release.json"
+    ]
+  }
+}

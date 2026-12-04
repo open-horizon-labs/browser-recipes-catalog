@@ -1,6 +1,6 @@
 {
-  "id": "publish-browser-recipes",
-  "title": "Publish Browser Recipes to the Chrome Web Store",
+  "id": "chrome-extension-publish",
+  "title": "Publish a Chrome extension",
   "tabs": {},
   "steps": [
     {
